@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Everframe Labs — Practical tools for books, tax and compliance">
+  <rect width="1200" height="630" fill="#0f2a3d"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#14b8a6"/>
+  <!-- E mark -->
+  <g transform="translate(110,110)">
+    <rect width="180" height="180" rx="28" fill="#0f766e"/>
+    <path d="M48 44h84v26H74v22h48v24H74v22h58v26H48V44z" fill="#ffffff"/>
+  </g>
+  <text x="110" y="410" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#ffffff">Everframe Labs</text>
+  <text x="110" y="475" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#99f6e4">Practical tools for books, tax and compliance</text>
+  <text x="110" y="540" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#cbd5e1">everframelabs.com</text>
+</svg>

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everframe Labs â€” Practical tools for books, tax and compliance</title>
+<meta name="description" content="Everframe Labs is a venture studio building practical tools for books, tax and compliance. Start with the Clean Books Diagnostic and follow along as new practical tools ship.">
+<link rel="canonical" href="https://everframelabs.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Everframe Labs">
+<meta property="og:title" content="Everframe Labs â€” Practical tools for books, tax and compliance">
+<meta property="og:description" content="A venture studio building practical tools for books, tax and compliance. Start with the Clean Books Diagnostic.">
+<meta property="og:url" content="https://everframelabs.com/">
+<meta property="og:image" content="https://everframelabs.com/og.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Everframe Labs â€” Practical tools for books, tax and compliance">
+<meta name="twitter:description" content="A venture studio building practical tools for books, tax and compliance. Start with the Clean Books Diagnostic.">
+<meta name="twitter:image" content="https://everframelabs.com/og.svg">
+<style>
+:root{
+  --ink:#0f2a3d; --ink2:#16425f; --teal:#0f766e; --teal2:#14b8a6; --bg:#f8fafc; --card:#fff;
+  --muted:#475569; --line:#dbe4ec; --focus:#0f766e; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--teal)}
+a:hover{text-decoration-thickness:2px}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:static;width:auto;height:auto;padding:.75rem 1rem;background:#fff;display:inline-block}
+header.site{position:sticky;top:0;background:rgba(248,250,252,.96);border-bottom:1px solid var(--line);z-index:10}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.brand img{width:32px;height:32px}
+.nav nav a{margin-left:1.1rem;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav nav a:hover{color:var(--ink)}
+.hero{background:linear-gradient(180deg,#0f2a3d 0%,#16425f 100%);color:#fff;padding:4.5rem 0 4rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;color:var(--teal2);margin:0 0 1rem}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 1.1rem;max-width:14ch}
+.hero p.lede{font-size:1.2rem;color:#dbeafe;max-width:38rem;margin:0 0 2rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{display:inline-block;padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.btn-primary{background:var(--teal2);color:#042f2e}
+.btn-primary:hover{background:#5eead4}
+.btn-ghost{background:transparent;color:#fff;border-color:#5b7d94}
+.btn-ghost:hover{border-color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink2)}
+main section{padding:3.5rem 0}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 .75rem}
+h3{margin:0 0 .5rem;font-size:1.15rem}
+.section-intro{color:var(--muted);max-width:42rem;margin:0 0 1.75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.card p{color:var(--muted);margin:.4rem 0 1rem}
+.card.featured{border-top:6px solid var(--teal)}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:#ccfbf1;padding:.25rem .6rem;border-radius:999px;margin-bottom:.8rem}
+.steps{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:1.25rem}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:1rem}
+.capture{background:var(--ink);border-radius:24px;color:#fff;padding:2.2rem}
+.capture p{color:#cbd5e1;max-width:36rem}
+form.capture-form{margin-top:1.4rem;display:grid;gap:1rem;max-width:34rem}
+label{font-weight:700;display:block;margin-bottom:.35rem}
+input[type="email"]{width:100%;padding:.85rem 1rem;border-radius:10px;border:2px solid #33566f;font-size:1rem;background:#fff;color:var(--ink)}
+input[type="email"]:focus-visible{outline-color:var(--teal2)}
+.consent{display:flex;gap:.65rem;align-items:flex-start;font-weight:400;color:#e2e8f0;font-size:.95rem}
+.consent input{width:1.15rem;height:1.15rem;margin-top:.25rem;flex:none;accent-color:var(--teal2)}
+.consent input:focus-visible{outline-color:var(--teal2)}
+.help{font-size:.9rem;color:#94a3b8;margin:0}
+.status{font-size:.98rem;margin:0;min-height:1.5em}
+.status.success{color:#5eead4}
+.status.error{color:#fecaca}
+.mailto-fallback{display:none;margin-top:.5rem}
+.mailto-fallback a{color:#5eead4;font-weight:700}
+.contact-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+footer.site{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--muted);font-size:.95rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer.site nav a{margin-left:1rem;color:var(--muted);text-decoration:none;font-weight:600}
+footer.site nav a:hover{color:var(--ink)}
+@media(max-width:640px){.nav nav a{margin-left:.7rem}.hero{padding:3rem 0}main section{padding:2.5rem 0}.capture{padding:1.5rem}}
+</style>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0562c95f9e3942b0bd36ad63527f40b3"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Everframe Labs home">
+      <img src="favicon.svg" alt="" width="32" height="32"> Everframe Labs
+    </a>
+    <nav aria-label="Primary">
+      <a href="#build">What we build</a>
+      <a href="#tools">Tools</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrap">
+      <p class="eyebrow">Venture studio</p>
+      <h1 id="hero-heading">Practical tools for books, tax and compliance.</h1>
+      <p class="lede">Everframe Labs builds small, focused tools that help people get their records in order and understand what to fix next â€” starting with the Clean Books Diagnostic.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://diagnostic.everframelabs.com/">Run the Clean Books Diagnostic</a>
+        <a class="btn btn-ghost" href="#tools">See our tools</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="build" aria-labelledby="build-heading">
+    <div class="wrap">
+      <h2 id="build-heading">What we build</h2>
+      <p class="section-intro">We focus on unglamorous, consequential back-office work: keeping the books clean, preparing for tax season, and staying on top of routine compliance. Our tools are designed to be concrete and checkable â€” they show you what is missing, out of place, or unclear, so you can act on it.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Books, in order</h3>
+          <p>Diagnostics and checklists that surface gaps in records, categorisation, and reconciliation â€” before they become a bigger cleanup job.</p>
+        </article>
+        <article class="card">
+          <h3>Tax readiness</h3>
+          <p>Practical preparation tools that help you gather what you need and flag questions to take to your accountant or adviser. Informational, not tax advice.</p>
+        </article>
+        <article class="card">
+          <h3>Routine compliance</h3>
+          <p>Simple tracking for recurring obligations and deadlines, so routine paperwork does not quietly slip.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" aria-labelledby="tools-heading">
+    <div class="wrap">
+      <h2 id="tools-heading">Tools</h2>
+      <p class="section-intro">Start with the diagnostic. The tools hub is where new Everframe Labs tools will appear as they ship.</p>
+      <div class="grid">
+        <article class="card featured">
+          <span class="tag">Available now</span>
+          <h3>Clean Books Diagnostic</h3>
+          <p>Answer a short set of questions about your books and get a clear, informational summary of common gaps to review â€” such as missing records, unclear categorisation, or reconciliation that needs attention.</p>
+          <a class="btn btn-dark" href="https://diagnostic.everframelabs.com/">Open the diagnostic</a>
+        </article>
+        <article class="card featured">
+          <span class="tag">Tools hub</span>
+          <h3>Everframe Labs tools</h3>
+          <p>Browse what is available now and what is coming next, all in one place.</p>
+          <a class="btn btn-dark" href="https://tools.everframelabs.com/">Open the tools hub</a>
+        </article>
+      </div>
+      <p style="color:var(--muted);margin-top:1.25rem">The diagnostic is informational. It is not professional tax, legal, or financial advice, and it does not replace a qualified accountant or adviser.</p>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-heading">
+    <div class="wrap">
+      <h2 id="how-heading">How it works</h2>
+      <p class="section-intro">No account needed to start. Run a check, see what it flags, and decide what to review first.</p>
+      <ol class="steps">
+        <li class="step">
+          <h3>Run the diagnostic</h3>
+          <p style="color:var(--muted)">Work through the Clean Books Diagnostic questions about your current records and routines.</p>
+        </li>
+        <li class="step">
+          <h3>Review what it flags</h3>
+          <p style="color:var(--muted)">Get a plain-language summary of areas to review, organised so you can prioritise.</p>
+        </li>
+        <li class="step">
+          <h3>Fix, file, or ask</h3>
+          <p style="color:var(--muted)">Work through the list yourself, or take it to your accountant or adviser for professional guidance.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="updates" aria-labelledby="updates-heading">
+    <div class="wrap">
+      <div class="capture">
+        <h2 id="updates-heading">Get updates when new tools ship</h2>
+        <p>Occasional email about new Everframe Labs tools and major updates. No spam, and you can unsubscribe at any time.</p>
+        <form class="capture-form" id="capture-form" novalidate>
+          <div>
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com">
+          </div>
+          <div class="consent">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent" style="font-weight:400;margin:0">I agree to receive email updates from Everframe Labs and understand I can unsubscribe at any time.</label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start;border:none;cursor:pointer">Subscribe</button>
+          <p class="help">We only use your email for Everframe Labs updates. See the <a href="privacy.html" style="color:#5eead4">privacy page</a>.</p>
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="mailto-fallback" id="mailto-fallback">Prefer email? <a href="mailto:hello@everframelabs.com?subject=Subscribe%3A%20Everframe%20Labs%20updates">Email hello@everframelabs.com to subscribe instead</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="wrap">
+      <h2 id="contact-heading">Contact</h2>
+      <p class="section-intro">Questions, feedback, or something the diagnostic got wrong? We read every message.</p>
+      <div class="contact-box">
+        <h3>Email us</h3>
+        <p style="color:var(--muted)"><a href="mailto:hello@everframelabs.com">hello@everframelabs.com</a></p>
+        <p style="color:var(--muted)">For support with a tool, tell us which tool you were using and what happened.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Â© <span id="year">2026</span> Everframe Labs</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:hello@everframelabs.com">hello@everframelabs.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Tiny funnel event helper: fire-and-forget beacon to /api/event.
+  window.ev = function (type) {
+    try {
+      var payload = JSON.stringify({ type: type, href: window.location.href, ts: new Date().toISOString() });
+      if (navigator.sendBeacon) {
+        try {
+          var blob = new Blob([payload], { type: "application/json" });
+          if (navigator.sendBeacon("https://api.everframelabs.com/event", blob)) return;
+        } catch (e) { /* fall through to fetch */ }
+      }
+      fetch("https://api.everframelabs.com/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* never surface analytics errors */ }
+  };
+
+  window.ev("page_view");
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  var form = document.getElementById("capture-form");
+  var emailInput = document.getElementById("email");
+  var consentInput = document.getElementById("consent");
+  var status = document.getElementById("form-status");
+  var fallback = document.getElementById("mailto-fallback");
+
+  function setStatus(message, kind) {
+    status.textContent = message || "";
+    status.className = "status" + (kind ? " " + kind : "");
+  }
+
+  if (!form) return;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    window.ev("capture_submit");
+
+    var email = (emailInput.value || "").trim();
+    setStatus("", "");
+
+    if (!email || emailInput.checkValidity() === false) {
+      setStatus("Please enter a valid email address.", "error");
+      emailInput.focus();
+      return;
+    }
+    if (!consentInput.checked) {
+      setStatus("Please tick the consent box so we know you are happy to receive updates.", "error");
+      consentInput.focus();
+      return;
+    }
+
+    var payload = {
+      email: email,
+      source: "everframelabs.com",
+      consent: true,
+      href: window.location.href
+    };
+
+    // Record locally as a fallback reference regardless of network outcome.
+    try {
+      localStorage.setItem("everframe_signup", JSON.stringify({
+        email: email,
+        source: payload.source,
+        consent: true,
+        href: payload.href,
+        ts: new Date().toISOString()
+      }));
+    } catch (e) { /* storage may be unavailable; the POST below still applies */ }
+
+    fetch("https://api.everframelabs.com/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (response) {
+      if (!response.ok) throw new Error("Subscribe request failed: " + response.status);
+      setStatus("Thanks â€” you are subscribed. We will email you when new tools ship.", "success");
+      fallback.style.display = "none";
+      form.reset();
+    }).catch(function () {
+      setStatus("We could not complete your signup just now. Your details have not been subscribed yet â€” please try again, or email us using the link below.", "error");
+      fallback.style.display = "block";
+    });
+  });
+})();
+</script>
+</body>
+</html>

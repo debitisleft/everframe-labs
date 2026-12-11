@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Everframe Labs">
+  <rect width="64" height="64" rx="12" fill="none"/>
+  <path d="M16 8h32v10H29v8h16v9H29v8h19v10H16V8z" fill="#0f766e"/>
+  <rect x="16" y="8" width="6" height="45" fill="#0f2a3d"/>
+</svg>
