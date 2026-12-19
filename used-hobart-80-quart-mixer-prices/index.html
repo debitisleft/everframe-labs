@@ -282,7 +282,7 @@ footer.site nav a:hover{color:var(--ink)}
           <li><strong>What it covers:</strong> the power and phase to confirm on the nameplate; the parts that should be included and what the listing does not show; the fee, tax and pickup terms that change the total; and a maximum bid calculated from your all-in budget and stated assumptions.</li>
           <li><strong>What it does not do:</strong> contact the auctioneer, attend the preview, inspect or test the machine, place a bid, arrange freight, or provide an appraisal, tax, legal or electrical advice. Anything not confirmed by the listing or a person on site stays labeled unverified.</li>
         </ul>
-        <p>To request a brief or ask a question, email <a href="mailto:hello@everframelabs.com?subject=Lot-specific%20buying%20brief%20request">hello@everframelabs.com</a> with the auction link, closing date, pickup location, the power you have available and your all-in budget. We reply with the scope and a payment link before any work starts. If the listing is too thin to support a useful brief, or the preview and pickup terms cannot be verified in time, we say so and do not charge the fee.</p>
+        <p>To request a brief or ask a question, email <a href="mailto:hello@everframelabs.com?subject=Lot-specific%20buying%20brief%20request" data-ev="mixer_brief_email_click">hello@everframelabs.com</a> with the auction link, closing date, pickup location, the power you have available and your all-in budget. We reply with the scope and a payment link before any work starts. If the listing is too thin to support a useful brief, or the preview and pickup terms cannot be verified in time, we say so and do not charge the fee.</p>
         <p style="color:var(--muted);margin-bottom:0">This page and any brief are informational decision support for one lot, not an appraisal, tax, legal or electrical-advice service, and not a recommendation to bid. Verify details with the auctioneer and a qualified electrician. Hobart and Legacy are trademarks of Hobart Corporation; Everframe Labs is independent and not affiliated with or endorsed by Hobart or any auctioneer.</p>
       </div>
       <p class="notes" style="margin-top:1rem">Last updated December 18, 2026. We add new public auction records as they close.</p>
@@ -300,5 +300,33 @@ footer.site nav a:hover{color:var(--ink)}
     </nav>
   </div>
 </footer>
+<script>
+(function () {
+  // Privacy-first CTA event: event type + destination URL, no IDs.
+  function track(type, href) {
+    try {
+      var body = JSON.stringify({ type: type, href: String(href || location.href).slice(0, 500) });
+      if (navigator.sendBeacon) {
+        try {
+          var blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('https://api.everframelabs.com/event', blob)) return;
+        } catch (e) { /* fall through to fetch */ }
+      }
+      fetch('https://api.everframelabs.com/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        keepalive: true,
+        mode: 'cors'
+      }).catch(function () {});
+    } catch (e) { /* never surface analytics errors */ }
+  }
+  document.addEventListener('click', function (event) {
+    var a = event.target && event.target.closest ? event.target.closest('a[data-ev]') : null;
+    if (!a) return;
+    track(a.getAttribute('data-ev'), a.href || '');
+  });
+})();
+</script>
 </body>
 </html>

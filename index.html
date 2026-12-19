@@ -114,8 +114,8 @@ footer.site nav a:hover{color:var(--ink)}
       <h1 id="hero-heading">Practical tools for work that has to be right.</h1>
       <p class="lede">Everframe Labs is an independent venture studio building practical business software and testing focused services that take work off your plate.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#handoff">Explore the website handoff pilot</a>
-        <a class="btn btn-ghost" href="#tools">See our tools</a>
+        <a class="btn btn-primary" href="#handoff" data-ev="hero_handoff_click">Explore the website handoff pilot</a>
+        <a class="btn btn-ghost" href="#tools" data-ev="hero_tools_click">See our tools</a>
       </div>
     </div>
   </section>
@@ -150,16 +150,16 @@ footer.site nav a:hover{color:var(--ink)}
           <span class="tag">Available now</span>
           <h3>Clean Books Diagnostic</h3>
           <p>Answer a short set of questions about your books and get a clear, informational summary of common gaps to review — such as missing records, unclear categorisation, or reconciliation that needs attention.</p>
-          <a class="btn btn-dark" href="https://diagnostic.everframelabs.com/">Open the diagnostic</a>
+          <a class="btn btn-dark" href="https://diagnostic.everframelabs.com/" data-ev="diagnostic_open_click">Open the diagnostic</a>
         </article>
         <article class="card featured">
           <span class="tag">Tools hub</span>
           <h3>Everframe Labs tools</h3>
           <p>Browse what is available now and what is coming next, all in one place.</p>
-          <a class="btn btn-dark" href="https://tools.everframelabs.com/">Open the tools hub</a>
+          <a class="btn btn-dark" href="https://tools.everframelabs.com/" data-ev="tools_hub_open_click">Open the tools hub</a>
         </article>
       </div>
-      <p style="color:var(--muted);margin-top:1.25rem">New reference: <a href="/used-hobart-80-quart-mixer-prices/">used Hobart 80-quart mixer prices from 2026 auctions</a> — six public results, what was included, and the checks that change a bid.</p>
+      <p style="color:var(--muted);margin-top:1.25rem">New reference: <a href="/used-hobart-80-quart-mixer-prices/" data-ev="mixer_reference_click">used Hobart 80-quart mixer prices from 2026 auctions</a> — six public results, what was included, and the checks that change a bid.</p>
       <p style="color:var(--muted);margin-top:1.25rem">The diagnostic is informational. It is not professional tax, legal, or financial advice, and it does not replace a qualified accountant or adviser.</p>
     </div>
   </section>
@@ -202,9 +202,9 @@ footer.site nav a:hover{color:var(--ink)}
         </article>
       </div>
       <p><strong>Proposed pilot price: $95 per site.</strong> We're taking inquiries, not payments or orders. Send the public URL, your handoff date and whether the proposed price fits. Don't include login details or private client data.</p>
-      <a class="btn btn-dark" href="mailto:hello@everframelabs.com?subject=Website%20handoff%20pilot%20%28studio%29">Ask about the $95 pilot</a>
-      <p><a href="sample-handoff-report.html">See a full sample report</a> — the one-page format above, run on our own site with real checks.</p>
-      <p><a href="https://github.com/debitisleft/pages-seo-doctor">Prefer to run checks yourself? Try our free GitHub Pages tool.</a></p>
+      <a class="btn btn-dark" href="mailto:hello@everframelabs.com?subject=Website%20handoff%20pilot%20%28studio%29" data-ev="handoff_email_click">Ask about the $95 pilot</a>
+      <p><a href="sample-handoff-report.html" data-ev="sample_report_click">See a full sample report</a> — the one-page format above, run on our own site with real checks.</p>
+      <p><a href="https://github.com/debitisleft/pages-seo-doctor" data-ev="seo_doctor_click">Prefer to run checks yourself? Try our free GitHub Pages tool.</a></p>
     </div>
   </section>
 
@@ -260,9 +260,9 @@ footer.site nav a:hover{color:var(--ink)}
   "use strict";
 
   // Tiny funnel event helper: fire-and-forget beacon to /api/event.
-  window.ev = function (type) {
+  window.ev = function (type, href) {
     try {
-      var payload = JSON.stringify({ type: type, href: window.location.href, ts: new Date().toISOString() });
+      var payload = JSON.stringify({ type: type, href: (href || window.location.href).slice(0, 500), ts: new Date().toISOString() });
       if (navigator.sendBeacon) {
         try {
           var blob = new Blob([payload], { type: "application/json" });
@@ -279,6 +279,13 @@ footer.site nav a:hover{color:var(--ink)}
   };
 
   window.ev("page_view");
+
+  // Link-level funnel events: the anchor declares data-ev; nothing else is tracked.
+  document.addEventListener("click", function (event) {
+    var el = event.target && event.target.closest ? event.target.closest("a[data-ev]") : null;
+    if (!el) return;
+    window.ev(el.getAttribute("data-ev"), el.href || "");
+  });
 
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -338,6 +345,7 @@ footer.site nav a:hover{color:var(--ink)}
       body: JSON.stringify(payload)
     }).then(function (response) {
       if (!response.ok) throw new Error("Subscribe request failed: " + response.status);
+      window.ev("capture_success");
       setStatus("Thanks — you are subscribed. We will email you when new tools ship.", "success");
       fallback.style.display = "none";
       form.reset();
