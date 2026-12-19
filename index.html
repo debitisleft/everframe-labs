@@ -265,7 +265,7 @@ footer.site nav a:hover{color:var(--ink)}
       var payload = JSON.stringify({ type: type, href: (href || window.location.href).slice(0, 500), ts: new Date().toISOString() });
       if (navigator.sendBeacon) {
         try {
-          var blob = new Blob([payload], { type: "application/json" });
+          var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
           if (navigator.sendBeacon("https://api.everframelabs.com/event", blob)) return;
         } catch (e) { /* fall through to fetch */ }
       }
