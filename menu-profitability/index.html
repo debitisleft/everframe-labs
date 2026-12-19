@@ -83,6 +83,17 @@ table.data tbody tr:last-child td{border-bottom:0}
 ul.checks{padding-left:1.2rem;max-width:74ch}
 ul.checks li{margin:.45rem 0}
 .contact-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.waitlist-form{display:grid;gap:.8rem;margin:1rem 0 1.25rem;max-width:34rem}
+.waitlist-form label{font-weight:700;display:block;margin-bottom:.3rem}
+.waitlist-form input[type="email"]{width:100%;padding:.8rem 1rem;border-radius:10px;border:2px solid var(--line);font-size:1rem;color:var(--ink);background:#fff}
+.waitlist-form input[type="email"]:focus-visible{outline-color:var(--teal)}
+.consent-line{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;color:var(--muted);font-size:.93rem}
+.consent-line input{width:1.05rem;height:1.05rem;margin-top:.2rem;flex:none;accent-color:var(--teal)}
+.consent-line label{font-weight:400;margin:0}
+.waitlist-form button{border:0;cursor:pointer;justify-self:start}
+.form-status{min-height:1.5em;font-size:.95rem;margin:0}
+.form-status.success{color:#0f766e;font-weight:600}
+.form-status.error{color:#b91c1c}
 .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.2rem;border-radius:12px;border:1px solid var(--teal)}
 .btn:hover{text-decoration:none;background:var(--ink2);border-color:var(--ink2)}
 footer.site{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--muted);font-size:.95rem}
@@ -103,6 +114,7 @@ footer.site nav a:hover{color:var(--ink)}
     </a>
     <nav aria-label="Primary">
       <a href="/#tools">Tools</a>
+      <a href="/#services">Services</a>
       <a href="/#handoff">Agency pilot</a>
       <a href="/#contact">Contact</a>
     </nav>
@@ -184,9 +196,20 @@ footer.site nav a:hover{color:var(--ink)}
     <div class="wrap narrow">
       <h2 id="contact-heading">Join the waitlist / start with your export</h2>
       <div class="contact-box">
-        <p><strong>Start with your export.</strong> Priced per engagement after reviewing your documents/exports — no subscription.</p>
-        <p><a class="btn" href="mailto:hello@everframelabs.com?subject=Menu%20profitability%20%E2%80%94%20waitlist%20%2F%20first%20engagement&amp;body=Period%20of%20sales%20export%20available%3A%20%E2%80%A6%0ARecipe%20costs%20available%3F%20(yes%2Fno%2Fpartial)%3A%20%E2%80%A6%0ADecision%20this%20feeds%20(price%20rise%2C%20new%20menu%2C%20cost%20review)%3A%20%E2%80%A6" data-ev="menu_page_email_click">Join the waitlist / start with your export</a></p>
-        <p>Or write to <a href="mailto:hello@everframelabs.com?subject=Menu%20profitability%20%E2%80%94%20waitlist%20%2F%20first%20engagement&amp;body=Period%20of%20sales%20export%20available%3A%20%E2%80%A6%0ARecipe%20costs%20available%3F%20(yes%2Fno%2Fpartial)%3A%20%E2%80%A6%0ADecision%20this%20feeds%20(price%20rise%2C%20new%20menu%2C%20cost%20review)%3A%20%E2%80%A6" data-ev="menu_page_email_click">hello@everframelabs.com</a> with the period of your sales export, whether recipe costs are available, and the decision this feeds.</p>
+        <p><strong>Join the waitlist.</strong> Leave your email and we will follow up when a first manual engagement opens. Priced per engagement after reviewing your exports — no subscription.</p>
+        <form id="menu-waitlist-form" class="waitlist-form" novalidate>
+          <div>
+            <label for="waitlist-email">Email address</label>
+            <input type="email" id="waitlist-email" name="email" autocomplete="email" required placeholder="you@restaurant.com">
+          </div>
+          <div class="consent-line">
+            <input type="checkbox" id="waitlist-consent" name="consent" required>
+            <label for="waitlist-consent">I agree to be contacted about this waitlist inquiry and understand I can ask to be removed at any time.</label>
+          </div>
+          <button type="submit" class="btn">Join the waitlist</button>
+          <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
+        </form>
+        <p>Prefer email? Write to <a href="mailto:hello@everframelabs.com?subject=Menu%20profitability%20%E2%80%94%20waitlist%20%2F%20first%20engagement&amp;body=Period%20of%20sales%20export%20available%3A%20%E2%80%A6%0ARecipe%20costs%20available%3F%20(yes%2Fno%2Fpartial)%3A%20%E2%80%A6%0ADecision%20this%20feeds%20(price%20rise%2C%20new%20menu%2C%20cost%20review)%3A%20%E2%80%A6" data-ev="menu_page_email_click">hello@everframelabs.com</a> with the period of your sales export, whether recipe costs are available, and the decision this feeds.</p>
         <p class="notes" style="margin-bottom:0">Also from Everframe Labs: <a href="/lease-contract-obligations/">Lease &amp; Contract Obligation Abstract</a>.</p>
       </div>
     </div>
@@ -238,6 +261,55 @@ footer.site nav a:hover{color:var(--ink)}
 
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  var waitlistForm = document.getElementById("menu-waitlist-form");
+  var waitlistEmail = document.getElementById("waitlist-email");
+  var waitlistConsent = document.getElementById("waitlist-consent");
+  var waitlistStatus = document.getElementById("waitlist-status");
+
+  function setWaitlistStatus(message, kind) {
+    waitlistStatus.textContent = message || "";
+    waitlistStatus.className = "form-status" + (kind ? " " + kind : "");
+  }
+
+  if (waitlistForm) {
+    waitlistForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var email = (waitlistEmail.value || "").trim();
+      setWaitlistStatus("", "");
+
+      if (!email || waitlistEmail.checkValidity() === false) {
+        setWaitlistStatus("Please enter a valid email address.", "error");
+        waitlistEmail.focus();
+        return;
+      }
+      if (!waitlistConsent.checked) {
+        setWaitlistStatus("Please tick the consent box so we know we can follow up.", "error");
+        waitlistConsent.focus();
+        return;
+      }
+
+      window.ev("menu_waitlist_submit");
+
+      fetch("https://api.everframelabs.com/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email,
+          source: "everframe:menu-profitability:waitlist",
+          consent: true,
+          href: window.location.href
+        })
+      }).then(function (response) {
+        if (!response.ok) throw new Error("Waitlist request failed: " + response.status);
+        window.ev("capture_success");
+        setWaitlistStatus("You are on the waitlist. We will follow up when a first engagement opens.", "success");
+        waitlistForm.reset();
+      }).catch(function () {
+        setWaitlistStatus("We could not add you just now. Please try again, or email hello@everframelabs.com.", "error");
+      });
+    });
+  }
 })();
 </script>
 </body>

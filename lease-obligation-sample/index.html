@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Lease Deadline Extract — Public Filing Example | Everframe Labs</title>
+<meta name="description" content="A free sample lease-obligation extract built from a real public SEC filing: computed renewal deadlines, rent check, source flags, and missing inputs.">
+<link rel="canonical" href="https://everframelabs.com/lease-obligation-sample/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Everframe Labs">
+<meta property="og:title" content="Sample lease deadline extract — built from a public SEC filing">
+<meta property="og:description" content="See the structure of a lease-obligation extract: computed renewal dates, an anti-lapse backstop, a rent check, five flagged source defects and six missing inputs.">
+<meta property="og:url" content="https://everframelabs.com/lease-obligation-sample/">
+<meta property="og:image" content="https://everframelabs.com/og.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sample lease deadline extract — public filing example">
+<meta name="twitter:description" content="A one-page sample from a real public filing: computed renewal deadlines, a rent check, flags and missing inputs.">
+<meta name="twitter:image" content="https://everframelabs.com/og.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Sample Lease Deadline Extract — Public Filing Example",
+  "description": "A free sample lease-obligation extract built from a real public SEC filing: computed renewal deadlines, rent check, source flags, and missing inputs.",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {"@type": "Organization", "name": "Everframe Labs"},
+  "publisher": {"@type": "Organization", "name": "Everframe Labs"},
+  "mainEntityOfPage": "https://everframelabs.com/lease-obligation-sample/"
+}
+</script>
+<style>
+:root{
+  --ink:#0f2a3d; --ink2:#16425f; --teal:#0f766e; --teal2:#14b8a6; --bg:#f8fafc; --card:#fff;
+  --muted:#475569; --line:#dbe4ec; --focus:#0f766e; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--teal)}
+a:hover{text-decoration-thickness:2px}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:static;width:auto;height:auto;padding:.75rem 1rem;background:#fff;display:inline-block}
+header.site{position:sticky;top:0;background:rgba(248,250,252,.96);border-bottom:1px solid var(--line);z-index:10}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+.wrap.narrow{max-width:880px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.brand img{width:32px;height:32px}
+.nav nav a{margin-left:1.1rem;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav nav a:hover{color:var(--ink)}
+.hero{background:linear-gradient(180deg,#0f2a3d 0%,#16425f 100%);color:#fff;padding:3.2rem 0 2.8rem}
+.hero h1{max-width:24ch;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 1.1rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;color:var(--teal2);margin:0 0 1rem}
+.hero p.lede{font-size:1.2rem;color:#dbeafe;max-width:44rem;margin:0 0 1.2rem}
+.hero p.meta{color:#94a3b8;font-size:.92rem;margin:0}
+main section{padding:3rem 0}
+main section.tight{padding-top:0}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 .75rem}
+h3{margin:0 0 .5rem;font-size:1.15rem}
+.section-intro{color:var(--muted);max-width:46rem;margin:0 0 1.5rem}
+p{max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.card p{color:var(--muted);margin:.4rem 0 0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table.data{width:100%;border-collapse:collapse;font-size:.95rem;min-width:640px}
+table.data caption{text-align:left;padding:.85rem 1rem;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--line)}
+table.data th,table.data td{padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.data thead th{background:#f1f5f9;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table.data tbody tr:last-child td{border-bottom:0}
+.notes{color:var(--muted);font-size:.93rem;max-width:78ch}
+.notes li{margin:.45rem 0}
+.callout{background:#fff;border-left:5px solid var(--teal);border-radius:12px;padding:1.25rem 1.4rem;margin:1.5rem 0}
+.callout p:last-child{margin-bottom:0}
+.callout.warn{border-left-color:#b45309}
+ol.checks,ul.checks{padding-left:1.2rem;max-width:74ch}
+ol.checks li,ul.checks li{margin:.55rem 0}
+.contact-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.2rem;border-radius:12px;border:1px solid var(--teal)}
+.btn:hover{text-decoration:none;background:var(--ink2);border-color:var(--ink2)}
+footer.site{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--muted);font-size:.95rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer.site nav a{margin-left:1rem;color:var(--muted);text-decoration:none;font-weight:600}
+footer.site nav a:hover{color:var(--ink)}
+@media(max-width:640px){.nav nav a{margin-left:.7rem}.hero{padding:3rem 0}main section{padding:2.5rem 0}}
+</style>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0562c95f9e3942b0bd36ad63527f40b3"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Everframe Labs home">
+      <img src="/favicon.svg" alt="" width="32" height="32"> Everframe Labs
+    </a>
+    <nav aria-label="Primary">
+      <a href="/#services">Services</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-heading">
+    <div class="wrap">
+      <p class="eyebrow">Free sample · Public filing</p>
+      <h1 id="page-heading">What a lease deadline extract looks like</h1>
+      <p class="lede">A real example of the structure we return: the term, the renewal deadline computed from the notice clause, the anti-lapse backstop most summaries miss, and the source problems flagged instead of smoothed over.</p>
+      <p class="meta">Built from a public SEC filing. Not a client document and not legal advice.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="source-heading">
+    <div class="wrap narrow">
+      <h2 id="source-heading">The source</h2>
+      <p>The sample is drawn from <strong>PC Connection, Inc.'s Third Amendment to Lease</strong>, filed as Exhibit 10.2 to its Form 10-Q for the quarter ended March 31, 2026. The amendment states an effective date of January 22, 2026. It is an amendment only; the base lease was not supplied with this exhibit. We read the public filing on December 19, 2026 and checked the arithmetic below against it.</p>
+      <p class="notes">This is a work sample, not the buyer's document. It shows format, flagging and recomputation; it is not a complete obligation register because the base lease and earlier amendments were not supplied.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="extract-heading">
+    <div class="wrap narrow">
+      <h2 id="extract-heading">The extract at a glance</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <caption>Selected fields from the sample extract.</caption>
+          <thead>
+            <tr><th scope="col">Field</th><th scope="col">Extract</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Premises</td><td>Building 11, 3336 Progress Way, Wilmington, Ohio — 282,819 sq ft</td></tr>
+            <tr><td>Extended term</td><td>September 1, 2026 through August 31, 2033 (7 years)</td></tr>
+            <tr><td>Renewal options</td><td>Two 5-year renewal terms, replacing prior options</td></tr>
+            <tr><td>Notice requirement</td><td>At least 270 days before expiration, subject to no material default beyond the applicable grace/cure period at exercise and at renewal-term commencement</td></tr>
+            <tr><td><strong>Computed deadlines</strong></td><td><strong>December 4, 2032</strong> (first renewal) and <strong>December 4, 2037</strong> (second renewal)</td></tr>
+            <tr><td>Anti-lapse backstop</td><td>Failure to exercise does not lapse the option unless the landlord first gives written notice of the failure and the tenant still does not exercise within 30 days after that notice</td></tr>
+            <tr><td>Rent check</td><td>Seven annual steps recomputed; PSF and 3.50% annual escalation matched on all seven rows (first-year PSF $3.600; final-year PSF $4.42532)</td></tr>
+            <tr><td>Construction allowance</td><td>$500,000 reimbursement, subject to draw conditions, documentation and timing in the amendment</td></tr>
+            <tr><td>Right of first offer</td><td>15 days to accept an expansion availability notice; 12-month re-offer right if the landlord does not sign a third-party lease on substantially same or better economics</td></tr>
+            <tr><td>What remains missing</td><td>Six base-lease inputs, including the renewal-rent formula and operating-expense/tax/insurance shares — listed rather than estimated</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="flags-heading">
+    <div class="wrap narrow">
+      <h2 id="flags-heading">Five source issues the extract flagged</h2>
+      <p>Flags are part of the deliverable. The point is to show what needs confirmation before someone relies on a date, a rent figure or an entity name.</p>
+      <ol class="checks">
+        <li><strong>Entity-name mismatch.</strong> The amendment header names WIP 13 Owner LLC; the signature block names WIP 11-12 Owner LLC. Confirm the contracting entity before relying on the document.</li>
+        <li><strong>Chain gap.</strong> The recitals list the base lease, two 2014 letter agreements and a 2019 second amendment, but do not recite a first amendment. Confirm the executed chain.</li>
+        <li><strong>Undefined term.</strong> A repair obligation is tied to the start of the “Expansion Term,” which the amendment does not define. Confirm the intended term against the base lease.</li>
+        <li><strong>Drafting error.</strong> One rent-offer sentence refers to the rate being paid by the “Lessor” where the context requires the tenant. The register quotes and flags it rather than silently correcting it.</li>
+        <li><strong>Execution-copy quality.</strong> Signature and notary blocks in the filed copy are partly garbled or blank, and the signature date reads December 2025 while the stated effective date is January 22, 2026. Verify execution timing, names and dates against the executed original.</li>
+      </ol>
+      <div class="callout warn">
+        <p><strong>Why this matters:</strong> a clean-looking summary that hides these issues is worse than one that says “confirm this.” The full register keeps the defect, the missing input and the computed date side by side.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="missing-heading">
+    <div class="wrap narrow">
+      <h2 id="missing-heading">What a complete register still needs</h2>
+      <p>The amendment recites obligations but depends on the base lease for several numbers. A complete register would mark these as missing inputs for the buyer to supply:</p>
+      <ul class="checks">
+        <li>Base-lease renewal-rent formula (referenced by the amendment but not restated).</li>
+        <li>Operating-expense, tax and insurance shares, caps and base years.</li>
+        <li>Default and cure periods, and default interest.</li>
+        <li>Assignment and sublet consent standard.</li>
+        <li>The missing first amendment and any side letters.</li>
+        <li>A current rent/default status certificate if reliance is needed.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="method-heading">
+    <div class="wrap narrow">
+      <h2 id="method-heading">Method and limits</h2>
+      <div class="callout">
+        <p>This sample is an informational work product, not legal advice and not a substitute for counsel review of consequential documents. It abstracts only the supplied document, reports missing links as missing, and flags source defects instead of correcting them silently. Figures are recomputed from the filed text; minor differences from rounding are identified.</p>
+      </div>
+      <p>For a real engagement, the deliverable covers the full set of sections — parties and chain, term, renewal and option deadlines, rent, allowances, ROFO/expansion/termination rights, other charges, and boilerplate with register effect — with an independent QA read against the source.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="next-heading">
+    <div class="wrap narrow">
+      <h2 id="next-heading">Have a lease and its amendments?</h2>
+      <div class="contact-box">
+        <p><strong>Send the executed documents and the event driving the deadline.</strong> We will tell you what the register can cover and price it per engagement after reviewing the documents — no subscription and no CLM rollout.</p>
+        <p><a class="btn" href="/lease-contract-obligations/" data-ev="sample_service_click">See the one-off abstraction service</a></p>
+        <p>Or email <a href="mailto:hello@everframelabs.com?subject=Lease%20abstraction%20%E2%80%94%20sample%20follow-up&amp;body=Documents%20available%3A%20%E2%80%A6%0AEvent%2Fdate%20driving%20this%3A%20%E2%80%A6" data-ev="sample_email_click">hello@everframelabs.com</a> with the document count and the deadline you are working toward.</p>
+        <p class="notes" style="margin-bottom:0">Also from Everframe Labs: <a href="/menu-profitability/" data-ev="sample_menu_click">Menu Profitability Analysis</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Everframe Labs</span>
+    <nav aria-label="Footer">
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="mailto:hello@everframelabs.com">hello@everframelabs.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Tiny funnel event helper: fire-and-forget beacon to /api/event.
+  window.ev = function (type, href) {
+    try {
+      var payload = JSON.stringify({ type: type, href: (href || window.location.href).slice(0, 500), ts: new Date().toISOString() });
+      if (navigator.sendBeacon) {
+        try {
+          var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+          if (navigator.sendBeacon("https://api.everframelabs.com/event", blob)) return;
+        } catch (e) { /* fall through to fetch */ }
+      }
+      fetch("https://api.everframelabs.com/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* never surface analytics errors */ }
+  };
+
+  window.ev("page_view");
+
+  document.addEventListener("click", function (event) {
+    var el = event.target && event.target.closest ? event.target.closest("a[data-ev]") : null;
+    if (!el) return;
+    window.ev(el.getAttribute("data-ev"), el.href || "");
+  });
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
