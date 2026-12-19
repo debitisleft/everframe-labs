@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Spreadsheet Audit — 12 Issues and Reconciled Totals | Everframe Labs</title>
+<meta name="description" content="A free sample spreadsheet audit on a fictional Q4 invoice tracker: 12 issues with cell references, reported vs corrected revenue, and the change-log structure.">
+<link rel="canonical" href="https://everframelabs.com/spreadsheet-cleanup-sample/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Everframe Labs">
+<meta property="og:title" content="Sample spreadsheet audit — 12 issues, reconciled totals">
+<meta property="og:description" content="A fictional Q4 invoice tracker audited end to end: every issue pinned to a cell, reported $15,310.00 vs corrected $18,137.50.">
+<meta property="og:url" content="https://everframelabs.com/spreadsheet-cleanup-sample/">
+<meta property="og:image" content="https://everframelabs.com/og.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sample spreadsheet audit — 12 issues, reconciled totals">
+<meta name="twitter:description" content="A fictional Q4 invoice tracker audited end to end: every issue pinned to a cell, reported $15,310.00 vs corrected $18,137.50.">
+<meta name="twitter:image" content="https://everframelabs.com/og.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Sample Spreadsheet Audit — 12 Issues and Reconciled Totals",
+  "description": "A free sample spreadsheet audit on a fictional Q4 invoice tracker: 12 issues with cell references, reported vs corrected revenue, and the change-log structure.",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {"@type": "Organization", "name": "Everframe Labs"},
+  "publisher": {"@type": "Organization", "name": "Everframe Labs"},
+  "mainEntityOfPage": "https://everframelabs.com/spreadsheet-cleanup-sample/"
+}
+</script>
+<style>
+:root{
+  --ink:#0f2a3d; --ink2:#16425f; --teal:#0f766e; --teal2:#14b8a6; --bg:#f8fafc; --card:#fff;
+  --muted:#475569; --line:#dbe4ec; --focus:#0f766e; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--teal)}
+a:hover{text-decoration-thickness:2px}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:static;width:auto;height:auto;padding:.75rem 1rem;background:#fff;display:inline-block}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#eef2f7;padding:.08em .3em;border-radius:4px}
+header.site{position:sticky;top:0;background:rgba(248,250,252,.96);border-bottom:1px solid var(--line);z-index:10}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+.wrap.narrow{max-width:920px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.brand img{width:32px;height:32px}
+.nav nav a{margin-left:1.1rem;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav nav a:hover{color:var(--ink)}
+.hero{background:linear-gradient(180deg,#0f2a3d 0%,#16425f 100%);color:#fff;padding:3.2rem 0 2.8rem}
+.hero h1{max-width:24ch;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 1.1rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;color:var(--teal2);margin:0 0 1rem}
+.hero p.lede{font-size:1.2rem;color:#dbeafe;max-width:44rem;margin:0 0 1.2rem}
+.hero p.meta{color:#94a3b8;font-size:.92rem;margin:0}
+main section{padding:3rem 0}
+main section.tight{padding-top:0}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 .75rem}
+h3{margin:0 0 .5rem;font-size:1.15rem}
+.section-intro{color:var(--muted);max-width:46rem;margin:0 0 1.5rem}
+p{max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.card p{color:var(--muted);margin:.4rem 0 0}
+.stat .num{display:block;font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:.35rem}
+.stat.good .num{color:var(--teal)}
+.stat.bad .num{color:#9a3412}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table.data{width:100%;border-collapse:collapse;font-size:.93rem;min-width:720px}
+table.data caption{text-align:left;padding:.85rem 1rem;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--line)}
+table.data th,table.data td{padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.data thead th{background:#f1f5f9;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sev{font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.sev.critical{color:#b91c1c}
+.sev.high{color:#b45309}
+.sev.medium{color:#92400e}
+.sev.low{color:#475569}
+.notes{color:var(--muted);font-size:.93rem;max-width:78ch}
+.notes li{margin:.45rem 0}
+.callout{background:#fff;border-left:5px solid var(--teal);border-radius:12px;padding:1.25rem 1.4rem;margin:1.5rem 0}
+.callout.warn{border-left-color:#b45309}
+.callout p:last-child{margin-bottom:0}
+ul.checks{padding-left:1.2rem;max-width:74ch}
+ul.checks li{margin:.5rem 0}
+.contact-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.2rem;border-radius:12px;border:1px solid var(--teal)}
+.btn:hover{text-decoration:none;background:var(--ink2);border-color:var(--ink2)}
+footer.site{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--muted);font-size:.95rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer.site nav a{margin-left:1rem;color:var(--muted);text-decoration:none;font-weight:600}
+footer.site nav a:hover{color:var(--ink)}
+@media(max-width:640px){.nav nav a{margin-left:.7rem}.hero{padding:3rem 0}main section{padding:2.5rem 0}}
+</style>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0562c95f9e3942b0bd36ad63527f40b3"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Everframe Labs home">
+      <img src="/favicon.svg" alt="" width="32" height="32"> Everframe Labs
+    </a>
+    <nav aria-label="Primary">
+      <a href="/#services">Services</a>
+      <a href="/spreadsheet-cleanup/">Spreadsheet cleanup</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-heading">
+    <div class="wrap">
+      <p class="eyebrow">Free sample · Fictional workbook</p>
+      <h1 id="page-heading">What a spreadsheet audit looks like</h1>
+      <p class="lede">A fictional landscaping company's Q4 invoice tracker, audited end to end: 12 issues, each pinned to a sheet and cell, the reported and corrected totals, and the decisions left to the owner.</p>
+      <p class="meta">Fictional company and fictional data — not a client file. Format demonstration only.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="verdict-heading">
+    <div class="wrap narrow">
+      <h2 id="verdict-heading">The verdict in three numbers</h2>
+      <div class="grid">
+        <article class="card stat bad">
+          <span class="num">$15,310.00</span>
+          <strong>Reported revenue</strong>
+          <p>What the Summary tab showed — <code>Summary!B2</code>.</p>
+        </article>
+        <article class="card stat good">
+          <span class="num">$18,137.50</span>
+          <strong>Corrected revenue</strong>
+          <p>Same rows, cleaned and counted once each.</p>
+        </article>
+        <article class="card stat">
+          <span class="num">+$2,827.50</span>
+          <strong>Difference (+18.5%)</strong>
+          <p>Four defects net out to this. Each is listed below.</p>
+        </article>
+      </div>
+      <p class="notes" style="margin-top:1rem">The workbook: <em>Cedar &amp; Pine Landscape Co. — Q4 2026 invoice tracker</em> (fictional): 36 invoice rows across three months, 4 service types, 7 columns, a Summary tab and a Rates tab.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="reconciliation-heading" class="tight">
+    <div class="wrap narrow">
+      <h2 id="reconciliation-heading">Where the $2,827.50 comes from</h2>
+      <div class="table-wrap">
+        <table class="data" id="recon-table">
+          <caption>Reported vs corrected — every dollar accounted for.</caption>
+          <thead>
+            <tr><th scope="col">Finding</th><th scope="col">Where</th><th scope="col">Effect on revenue</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SUM range stopped at row 32 — invoices 1032–1036 (five December rows) were never included</td><td><code>Summary!B2</code></td><td class="num">+$2,937.50</td></tr>
+            <tr><td>Amount typed as <code>300</code> instead of <code>=E18*F18</code> (5 h × $75 = $375)</td><td><code>Invoices!G18</code></td><td class="num">+$75.00</td></tr>
+            <tr><td>Amount stored as text (<code>"420"</code>) after a paste — <code>SUM</code> ignores it</td><td><code>Invoices!G22</code></td><td class="num">+$420.00</td></tr>
+            <tr><td>Invoice 1024 entered twice (row 29 copies row 25)</td><td><code>Invoices!A25, A29</code></td><td class="num">−$605.00</td></tr>
+            <tr><td><strong>Net change — reported $15,310.00 → corrected $18,137.50</strong></td><td></td><td class="num"><strong>+$2,827.50</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:2rem">The five invoices the SUM range left out</h3>
+      <div class="table-wrap">
+        <table class="data" id="omitted-table">
+          <caption>Rows 33–37 on <code>Invoices</code> — every one is a real row in the table.</caption>
+          <thead>
+            <tr><th scope="col">Row</th><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col">Customer</th><th scope="col">Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>33</td><td>1032</td><td>Dec 16, 2026</td><td>Hillcrest HOA</td><td class="num">$880.00</td></tr>
+            <tr><td>34</td><td>1033</td><td>Dec 18, 2026</td><td>Stonegate Apts</td><td class="num">$337.50</td></tr>
+            <tr><td>35</td><td>1034</td><td>Dec 21, 2026</td><td>Larkspur Cafe</td><td class="num">$237.50</td></tr>
+            <tr><td>36</td><td>1035</td><td>Dec 23, 2026</td><td>Oak &amp; Elm Dental</td><td class="num">$877.50</td></tr>
+            <tr><td>37</td><td>1036</td><td>Dec 28, 2026</td><td>Cityline Parks</td><td class="num">$605.00</td></tr>
+            <tr><td colspan="4"><strong>Total omitted</strong></td><td class="num"><strong>$2,937.50</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="register-heading">
+    <div class="wrap narrow">
+      <h2 id="register-heading">The full issue register — 12 findings</h2>
+      <p class="section-intro">Severity reflects where a finding changes a reported number or breaks a routine report. The fix is the recommendation; the cleaned copy and change log record what was actually changed.</p>
+      <div class="table-wrap">
+        <table class="data" id="register-table">
+          <caption>Cedar &amp; Pine Q4 2026 invoice tracker (fictional) — issues found.</caption>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Severity</th><th scope="col">Where</th><th scope="col">Finding</th><th scope="col">Effect</th><th scope="col">Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><span class="sev critical">Critical</span></td><td><code>Summary!B2</code></td><td><code>=SUM(Invoices!G2:G32)</code> stops at row 32; the table runs to row 37</td><td>Five December invoices missing — $2,937.50 understated</td><td>Extend to <code>G37</code>, or use a whole-column / structured reference</td></tr>
+            <tr><td>2</td><td><span class="sev critical">Critical</span></td><td><code>Invoices!25, 29</code></td><td>Invoice 1024 is entered twice; row 29 copies row 25 (Nov 27, Cityline Parks)</td><td>$605.00 double-counted; 36 rows are 35 invoices</td><td>Delete the duplicate row 29</td></tr>
+            <tr><td>3</td><td><span class="sev critical">Critical</span></td><td><code>Invoices!G18</code></td><td>Typed <code>300</code> instead of <code>=E18*F18</code>; 5 h × $75 = $375</td><td>$75.00 understated</td><td>Restore the formula</td></tr>
+            <tr><td>4</td><td><span class="sev high">High</span></td><td><code>Invoices!G22</code></td><td>Amount stored as text (<code>"420"</code>) after a paste</td><td><code>SUM</code> ignores it: $420.00 missing from totals and subtotals</td><td>Convert to number; restore <code>=E22*F22</code> (5.6 × $75 = 420)</td></tr>
+            <tr><td>5</td><td><span class="sev high">High</span></td><td><code>Summary!B6</code></td><td><code>SUMIFS</code> looks for “Snow removal”; rows 12, 20 and 28 say “Snow removal ” with a trailing space</td><td>Snow subtotal short by $2,092.50</td><td>Clean the labels (<code>TRIM</code>); keep one value list</td></tr>
+            <tr><td>6</td><td><span class="sev high">High</span></td><td><code>Invoices!H2:H37</code></td><td>Margin formula <code>=IFERROR(G2/Costs!$B$2,"")</code> points at a deleted Costs tab</td><td>“Margin %” shows <code>#REF!</code> or blank on every row</td><td>Re-point to a surviving input or remove the column; do not hide <code>#REF!</code> behind <code>IFERROR</code></td></tr>
+            <tr><td>7</td><td><span class="sev high">High</span></td><td><code>Invoices!B33:B37</code></td><td>Five December dates stored as text (left-aligned)</td><td>Monthly reports and pivots file them outside December; receivables aging is wrong</td><td>Date → Text to Columns, or <code>DATEVALUE</code> in a helper column</td></tr>
+            <tr><td>8</td><td><span class="sev high">High</span></td><td><code>Invoices!D8, D14</code></td><td>“Brightway Co” and “brightway co” vs “Brightway Co.”</td><td>Per-customer totals split: $667.50 falls outside Brightway's real total</td><td>Standardize against one customer list (<code>TRIM</code> + lookup)</td></tr>
+            <tr><td>9</td><td><span class="sev medium">Medium</span></td><td><code>Rates!A2:B5</code> vs <code>Invoices!2, 6, 10</code></td><td>Rate card says Maintenance is $85/h from Oct 1; the three October invoices bill $75/h</td><td>13 hours × $10 = <strong>$130.00 left on the table</strong> (confirm the contract)</td><td>Decide the correct rate; rebill or quote forward; add a rate check</td></tr>
+            <tr><td>10</td><td><span class="sev medium">Medium</span></td><td><code>Invoices!G33:G37</code></td><td>December tail rows have no currency format (“General”)</td><td>Misread in print and when copied into reports</td><td>Paint formats from <code>G2:G32</code></td></tr>
+            <tr><td>11</td><td><span class="sev medium">Medium</span></td><td><code>Summary!A4:C4</code></td><td>Merged header cells across three columns</td><td>Filter, sort and “select table” behave unpredictably</td><td>Unmerge; one header row per table</td></tr>
+            <tr><td>12</td><td><span class="sev low">Low</span></td><td><code>Invoices!A1:H1</code></td><td>Two headers carry leading/trailing spaces</td><td>Column references break when the sheet is copied to another file</td><td>Trim headers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-heading" class="tight">
+    <div class="wrap narrow">
+      <h2 id="limits-heading">What the audit does not decide</h2>
+      <div class="callout warn">
+        <ul class="checks">
+          <li><strong>Whether October should be rebilled at $85.</strong> The $130 is the measured gap against the rate card, not a billing instruction — that depends on the contract.</li>
+          <li><strong>Whether the hours were worked, or any invoice was paid.</strong> The workbook records billed amounts, not collections.</li>
+          <li><strong>Whether the business should rebuild the tracker.</strong> The scope is the file you sent: find what is wrong, fix what is safe, and show the change.</li>
+        </ul>
+      </div>
+      <p class="notes">The worked-file arithmetic for this sample was checked line by line: reported revenue $15,310.00, corrected $18,137.50, difference $2,827.50; the five omitted rows sum to $2,937.50, the three trailing-space snow rows to $2,092.50, the two Brightway variants to $667.50, and the October rate gap to $130.00.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="contact-heading">
+    <div class="wrap narrow">
+      <h2 id="contact-heading">Want this run on your workbook?</h2>
+      <div class="contact-box">
+        <p><strong>Send the workbook and one sentence on what the numbers should mean.</strong> You get a flat quote before any work; your original is never edited; you get back an issue register, a cleaned copy, a change log and reconciled totals.</p>
+        <p><a class="btn" href="mailto:hello@everframelabs.com?subject=Spreadsheet%20cleanup%20%E2%80%94%20quote%20request&amp;body=Workbook%20attached%3A%20%E2%80%A6%20%28sheets%20%2F%20rows%3A%20%E2%80%A6%29%0AWhat%20it%20should%20do%3A%20%E2%80%A6%0AWhat%20looks%20wrong%3A%20%E2%80%A6%0AWhere%20the%20numbers%20come%20from%3A%20%E2%80%A6" data-ev="sample_page_email_click">Email your workbook for a quote</a></p>
+        <p><a href="/spreadsheet-cleanup/" data-ev="sample_to_service_click">See the spreadsheet cleanup service</a> (scope, deliverables, limits) · <a href="/spreadsheet-cleanup-checklist/" data-ev="sample_to_checklist_click">print the free 12-point checklist</a>.</p>
+        <p class="notes" style="margin-bottom:0">Fictional sample built by Everframe Labs — no client data is shown or used. Not bookkeeping, tax or legal advice.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Everframe Labs</span>
+    <nav aria-label="Footer">
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="mailto:hello@everframelabs.com">hello@everframelabs.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Tiny funnel event helper: fire-and-forget beacon to /api/event.
+  window.ev = function (type, href) {
+    try {
+      var payload = JSON.stringify({ type: type, href: (href || window.location.href).slice(0, 500), ts: new Date().toISOString() });
+      if (navigator.sendBeacon) {
+        try {
+          var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+          if (navigator.sendBeacon("https://api.everframelabs.com/event", blob)) return;
+        } catch (e) { /* fall through to fetch */ }
+      }
+      fetch("https://api.everframelabs.com/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* never surface analytics errors */ }
+  };
+
+  window.ev("page_view");
+
+  // Link-level funnel events: the anchor declares data-ev; nothing else is tracked.
+  document.addEventListener("click", function (event) {
+    var el = event.target && event.target.closest ? event.target.closest("a[data-ev]") : null;
+    if (!el) return;
+    window.ev(el.getAttribute("data-ev"), el.href || "");
+  });
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

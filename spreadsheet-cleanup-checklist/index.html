@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 12-Point Spreadsheet Health Check (Excel &amp; Google Sheets) | Everframe Labs</title>
+<meta name="description" content="A free 12-point checklist for Excel and Google Sheets: early SUM ranges, text numbers, duplicates, trailing spaces and broken references that change totals.">
+<link rel="canonical" href="https://everframelabs.com/spreadsheet-cleanup-checklist/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Everframe Labs">
+<meta property="og:title" content="The 12-point spreadsheet health check — free, printable">
+<meta property="og:description" content="Twelve checks that catch the spreadsheet errors that actually change totals. Print it or share it with your bookkeeper.">
+<meta property="og:url" content="https://everframelabs.com/spreadsheet-cleanup-checklist/">
+<meta property="og:image" content="https://everframelabs.com/og.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The 12-point spreadsheet health check — free, printable">
+<meta name="twitter:description" content="Twelve checks that catch the spreadsheet errors that actually change totals.">
+<meta name="twitter:image" content="https://everframelabs.com/og.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "The 12-Point Spreadsheet Health Check",
+  "description": "A free 12-point checklist for Excel and Google Sheets: early SUM ranges, text numbers, duplicates, trailing spaces and broken references that change totals.",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {"@type": "Organization", "name": "Everframe Labs"},
+  "publisher": {"@type": "Organization", "name": "Everframe Labs"},
+  "mainEntityOfPage": "https://everframelabs.com/spreadsheet-cleanup-checklist/"
+}
+</script>
+<style>
+:root{
+  --ink:#0f2a3d; --ink2:#16425f; --teal:#0f766e; --teal2:#14b8a6; --bg:#f8fafc; --card:#fff;
+  --muted:#475569; --line:#dbe4ec; --focus:#0f766e; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--teal)}
+a:hover{text-decoration-thickness:2px}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:static;width:auto;height:auto;padding:.75rem 1rem;background:#fff;display:inline-block}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#eef2f7;padding:.08em .3em;border-radius:4px}
+header.site{position:sticky;top:0;background:rgba(248,250,252,.96);border-bottom:1px solid var(--line);z-index:10}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+.wrap.narrow{max-width:880px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.brand img{width:32px;height:32px}
+.nav nav a{margin-left:1.1rem;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav nav a:hover{color:var(--ink)}
+.hero{background:linear-gradient(180deg,#0f2a3d 0%,#16425f 100%);color:#fff;padding:3.2rem 0 2.8rem}
+.hero h1{max-width:26ch;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 1.1rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;color:var(--teal2);margin:0 0 1rem}
+.hero p.lede{font-size:1.2rem;color:#dbeafe;max-width:44rem;margin:0 0 1.2rem}
+.hero p.meta{color:#94a3b8;font-size:.92rem;margin:0}
+main section{padding:2.6rem 0}
+main section.tight{padding-top:0}
+h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 .4rem}
+h2 .count{color:var(--teal);font-variant-numeric:tabular-nums}
+h3{margin:0 0 .5rem;font-size:1.15rem}
+.section-intro{color:var(--muted);max-width:46rem;margin:0 0 1.25rem}
+p{max-width:72ch}
+ol.checklist{list-style:none;counter-reset:item;padding:0;margin:0}
+ol.checklist li{counter-increment:item;background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 .75rem}
+ol.checklist label{display:flex;gap:.85rem;align-items:flex-start;padding:1rem 1.1rem;cursor:pointer}
+ol.checklist input[type="checkbox"]{width:1.25rem;height:1.25rem;margin:.2rem 0 0;flex:none;accent-color:var(--teal);cursor:pointer}
+ol.checklist .body{display:block}
+ol.checklist .title{display:block;font-weight:800;letter-spacing:-.01em}
+ol.checklist .title::before{content:counter(item) ". ";color:var(--teal)}
+ol.checklist .what{display:block;margin:.2rem 0 0}
+ol.checklist .how{display:block;color:var(--muted);font-size:.93rem;margin:.35rem 0 0}
+ol.checklist .how strong{color:var(--ink)}
+.callout{background:#fff;border-left:5px solid var(--teal);border-radius:12px;padding:1.25rem 1.4rem;margin:1.5rem 0}
+.callout p:last-child{margin-bottom:0}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:1.25rem 0 0}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.2rem;border-radius:12px;border:1px solid var(--teal);cursor:pointer;font:inherit}
+.btn:hover{text-decoration:none;background:var(--ink2);border-color:var(--ink2)}
+.btn.ghost{background:#fff;color:var(--teal);border-color:var(--teal)}
+.btn.ghost:hover{background:#effcf9;color:var(--ink)}
+.contact-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+footer.site{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--muted);font-size:.95rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer.site nav a{margin-left:1rem;color:var(--muted);text-decoration:none;font-weight:600}
+footer.site nav a:hover{color:var(--ink)}
+@media(max-width:640px){.nav nav a{margin-left:.7rem}.hero{padding:3rem 0}main section{padding:2.2rem 0}}
+@media print{
+  :root{--ink:#000;--muted:#333;--line:#999;--bg:#fff}
+  body{background:#fff;font-size:11pt}
+  header.site,footer.site,.no-print,.skip{display:none !important}
+  .hero{background:#fff;color:#000;padding:0 0 1rem;border-bottom:2px solid #000}
+  .hero .eyebrow{color:#000}
+  .hero p.lede{color:#000}
+  .hero p.meta{color:#333}
+  a{color:#000;text-decoration:none}
+  main section{padding:1rem 0}
+  ol.checklist li{break-inside:avoid;border-color:#999}
+  code{background:none}
+  .wrap{padding:0}
+  .wrap.narrow{max-width:none}
+}
+</style>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0562c95f9e3942b0bd36ad63527f40b3"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Everframe Labs home">
+      <img src="/favicon.svg" alt="" width="32" height="32"> Everframe Labs
+    </a>
+    <nav aria-label="Primary">
+      <a href="/#services">Services</a>
+      <a href="/spreadsheet-cleanup/">Spreadsheet cleanup</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-heading">
+    <div class="wrap">
+      <p class="eyebrow">Free checklist</p>
+      <h1 id="page-heading">The 12-point spreadsheet health check</h1>
+      <p class="lede">Twelve checks that catch the spreadsheet errors that actually change totals — each one takes about a minute. Print it, tick the boxes, or pass it to your bookkeeper.</p>
+      <p class="meta">Free to use. No signup, no email gate. Works in Excel and Google Sheets.</p>
+      <div class="actions no-print">
+        <button class="btn" id="print-btn" type="button">Print this checklist</button>
+        <a class="btn ghost" href="/spreadsheet-cleanup/">Have it done for you</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="totals-heading">
+    <div class="wrap narrow">
+      <h2 id="totals-heading"><span class="count">01–04</span> · Totals that lie</h2>
+      <ol class="checklist">
+        <li>
+          <label>
+            <input type="checkbox" name="c1">
+            <span class="body">
+              <span class="title">Check that each SUM range reaches the last row.</span>
+              <span class="what">A total that stops one row early is the most common spreadsheet error there is — and it usually understates revenue or costs without any warning.</span>
+              <span class="how"><strong>How:</strong> click each total and look at the coloured range. Does it end on the last data row? After adding rows below a total, the range does not grow by itself. Insert rows inside the range, or use a table / whole-column reference.</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c2">
+            <span class="body">
+              <span class="title">Hunt numbers stored as text.</span>
+              <span class="what">One pasted-as-text amount is invisible to <code>SUM</code> and <code>SUMIFS</code> — the total is just quietly wrong.</span>
+              <span class="how"><strong>How:</strong> select the amount column. If the status bar shows no Sum, or the values are left-aligned, they are text. In Excel use Data → Text to Columns → Finish; in Sheets use Format → Number. Then check the cells still show the right value.</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c3">
+            <span class="body">
+              <span class="title">Look for duplicate rows.</span>
+              <span class="what">A copied-down invoice or order line doubles its amount in every total, and often in per-customer totals too.</span>
+              <span class="how"><strong>How:</strong> next to your invoice / order / ID column, add <code>=COUNTIF(A:A,A2)</code> and filter for values above 1. A count of 2 means the same ID appears twice — delete the copy, confirm which one first.</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c4">
+            <span class="body">
+              <span class="title">Reconcile two or three known totals to the source.</span>
+              <span class="what">If the workbook disagrees with the bank, card or platform statement, you are looking for a missing or duplicated block — not rounding.</span>
+              <span class="how"><strong>How:</strong> pick a month and a category, recompute the total from the rows, and compare it with the statement. Do the same for one per-customer subtotal. Differences tend to be hundreds or thousands, not cents.</span>
+            </span>
+          </label>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="formulas-heading" class="tight">
+    <div class="wrap narrow">
+      <h2 id="formulas-heading"><span class="count">05–08</span> · Formulas and references</h2>
+      <ol class="checklist">
+        <li>
+          <label>
+            <input type="checkbox" name="c5">
+            <span class="body">
+              <span class="title">Find errors that are being hidden.</span>
+              <span class="what"><code>IFERROR(…,"")</code> makes <code>#REF!</code>, <code>#DIV/0!</code> and <code>#VALUE!</code> look like blank cells — so nobody notices the formula has been broken for months.</span>
+              <span class="how"><strong>How:</strong> temporarily replace the blank fallback with <code>"ERR"</code> — <code>=IFERROR(G2/Costs!$B$2,"ERR")</code> — and look for cells showing ERR. Fix the reference, then decide whether you still need the wrapper.</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c6">
+            <span class="body">
+              <span class="title">Compare the formula at the top, middle and bottom of a calculated column.</span>
+              <span class="what">One cell that was typed over with a number breaks the column's consistency — and every total that depends on it.</span>
+              <span class="how"><strong>How:</strong> click a cell in the column and press <code>Ctrl</code>+<code>`</code> (Excel) to show formulas, or check a few cells in the formula bar. A number where a formula should be is a finding.</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c7">
+            <span class="body">
+              <span class="title">Trace every <code>#REF!</code> to a deleted sheet or column.</span>
+              <span class="what">A reference to a deleted tab cannot recover itself — and a report that says “Margin %” is wrong for every row until someone fixes it.</span>
+              <span class="how"><strong>How:</strong> locate the cell, read its formula and look for the missing sheet or column name. Re-point it at a surviving input, or remove the column if it is no longer needed. Do not leave it hidden.</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c8">
+            <span class="body">
+              <span class="title">Look for hard-coded numbers inside formulas.</span>
+              <span class="what">A rate or tax percentage typed into a formula will not change when the rate card does — the error is invisible until someone checks the arithmetic.</span>
+              <span class="how"><strong>How:</strong> use Find to look for numbers inside formulas (for example <code>*75</code> or <code>*0.2</code>). Move each one to a labelled cell on a Rates / Assumptions sheet and reference that cell.</span>
+            </span>
+          </label>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="labels-heading" class="tight">
+    <div class="wrap narrow">
+      <h2 id="labels-heading"><span class="count">09–11</span> · Dates, labels and lookups</h2>
+      <ol class="checklist">
+        <li>
+          <label>
+            <input type="checkbox" name="c9">
+            <span class="body">
+              <span class="title">Check that dates are real dates.</span>
+              <span class="what">Dates held as text look fine, but sorting and month grouping does not recognise them — rows silently drop out of monthly reports.</span>
+              <span class="how"><strong>How:</strong> sort the date column — if it sorts alphabetically (April before January), they are text. Use Data → Text to Columns (Excel) or <code>=DATEVALUE</code> (Sheets), then format the column as a date.</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c10">
+            <span class="body">
+              <span class="title">Match labels before trusting a SUMIFS.</span>
+              <span class="what">A trailing space, a capital letter or a typo splits one category into two — and the subtotal simply misses one half.</span>
+              <span class="how"><strong>How:</strong> make a one-column list of your category values and check for variants (including spaces — <code>=LEN</code> reveals them). Clean with <code>=TRIM</code>, then replace free text with a drop-down list. Note: Excel's SUMIFS ignores case but not spaces.</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c11">
+            <span class="body">
+              <span class="title">Compare billed rates with the rate card.</span>
+              <span class="what">A rate that changed on one tab but not in the invoices quietly underbills — a real revenue leak that no error message shows.</span>
+              <span class="how"><strong>How:</strong> for one month, compare the rate on each row with the Rates tab in force that date. Flag any difference. Then confirm with the contract whether the old or new rate should have applied.</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c12">
+            <span class="body">
+              <span class="title">Simplify the structure before anything else.</span>
+              <span class="what">Merged cells, stacked headers and blank rows inside data break filters, sorting and pivot refreshes — they are why “the spreadsheet does not work any more”.</span>
+              <span class="how"><strong>How:</strong> one header row per table; unmerge cells over data columns; delete blank rows inside the table; then select the data and press <code>Ctrl</code>+<code>T</code> (Excel) or Format → Convert to table (Sheets).</span>
+            </span>
+          </label>
+        </li>
+      </ol>
+      <p class="notes" style="margin-top:1rem">Found several of these? Fix the totals first (items 1–4); they change the numbers you report. Everything else improves how safely the workbook changes next month.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="more-heading" class="tight">
+    <div class="wrap narrow">
+      <h2 id="more-heading">See the checks applied to a sample</h2>
+      <div class="callout">
+        <p>Our fictional sample audit runs these checks on a 36-row Q4 invoice tracker: <strong>12 issues, reported $15,310.00 vs corrected $18,137.50 (+$2,827.50)</strong>. Every finding has a cell reference, and the decisions only the owner can make are kept separate.</p>
+        <p><a href="/spreadsheet-cleanup-sample/" data-ev="checklist_to_sample_click">Open the sample audit report</a> · <a href="/spreadsheet-cleanup/" data-ev="checklist_to_service_click">See the spreadsheet cleanup service</a></p>
+      </div>
+      <div class="contact-box no-print">
+        <p><strong>Rather have it done?</strong> Send the workbook and get a flat quote before any work: an issue register, a cleaned copy, a change log, and reconciled totals.</p>
+        <p><a class="btn" href="mailto:hello@everframelabs.com?subject=Spreadsheet%20cleanup%20%E2%80%94%20quote%20request&amp;body=Workbook%20attached%3A%20%E2%80%A6%20%28sheets%20%2F%20rows%3A%20%E2%80%A6%29%0AWhat%20it%20should%20do%3A%20%E2%80%A6%0AWhat%20looks%20wrong%3A%20%E2%80%A6" data-ev="checklist_page_email_click">Email your workbook for a quote</a></p>
+        <p class="notes" style="margin-bottom:0">Everframe Labs · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Everframe Labs</span>
+    <nav aria-label="Footer">
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="mailto:hello@everframelabs.com">hello@everframelabs.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Tiny funnel event helper: fire-and-forget beacon to /api/event.
+  window.ev = function (type, href) {
+    try {
+      var payload = JSON.stringify({ type: type, href: (href || window.location.href).slice(0, 500), ts: new Date().toISOString() });
+      if (navigator.sendBeacon) {
+        try {
+          var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+          if (navigator.sendBeacon("https://api.everframelabs.com/event", blob)) return;
+        } catch (e) { /* fall through to fetch */ }
+      }
+      fetch("https://api.everframelabs.com/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* never surface analytics errors */ }
+  };
+
+  window.ev("page_view");
+
+  // Link-level funnel events: the anchor declares data-ev; nothing else is tracked.
+  document.addEventListener("click", function (event) {
+    var el = event.target && event.target.closest ? event.target.closest("a[data-ev]") : null;
+    if (!el) return;
+    window.ev(el.getAttribute("data-ev"), el.href || "");
+  });
+
+  var printBtn = document.getElementById("print-btn");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      window.ev("spreadsheet_checklist_print");
+      window.print();
+    });
+  }
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
