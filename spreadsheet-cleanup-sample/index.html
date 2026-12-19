@@ -148,7 +148,7 @@ footer.site nav a:hover{color:var(--ink)}
           <p>Four defects net out to this. Each is listed below.</p>
         </article>
       </div>
-      <p class="notes" style="margin-top:1rem">The workbook: <em>Cedar &amp; Pine Landscape Co. — Q4 2026 invoice tracker</em> (fictional): 36 invoice rows across three months, 4 service types, 7 columns, a Summary tab and a Rates tab.</p>
+      <p class="notes" style="margin-top:1rem">The workbook: <em>Cedar &amp; Pine Landscape Co. — Q4 2026 invoice tracker</em> (fictional): 36 invoice rows across three months, 4 service types, seven data columns plus a margin column, a Summary tab and a Rates tab.</p>
     </div>
   </section>
 
@@ -210,7 +210,7 @@ footer.site nav a:hover{color:var(--ink)}
             <tr><td>6</td><td><span class="sev high">High</span></td><td><code>Invoices!H2:H37</code></td><td>Margin formula <code>=IFERROR(G2/Costs!$B$2,"")</code> points at a deleted Costs tab</td><td>“Margin %” shows <code>#REF!</code> or blank on every row</td><td>Re-point to a surviving input or remove the column; do not hide <code>#REF!</code> behind <code>IFERROR</code></td></tr>
             <tr><td>7</td><td><span class="sev high">High</span></td><td><code>Invoices!B33:B37</code></td><td>Five December dates stored as text (left-aligned)</td><td>Monthly reports and pivots file them outside December; receivables aging is wrong</td><td>Date → Text to Columns, or <code>DATEVALUE</code> in a helper column</td></tr>
             <tr><td>8</td><td><span class="sev high">High</span></td><td><code>Invoices!D8, D14</code></td><td>“Brightway Co” and “brightway co” vs “Brightway Co.”</td><td>Per-customer totals split: $667.50 falls outside Brightway's real total</td><td>Standardize against one customer list (<code>TRIM</code> + lookup)</td></tr>
-            <tr><td>9</td><td><span class="sev medium">Medium</span></td><td><code>Rates!A2:B5</code> vs <code>Invoices!2, 6, 10</code></td><td>Rate card says Maintenance is $85/h from Oct 1; the three October invoices bill $75/h</td><td>13 hours × $10 = <strong>$130.00 left on the table</strong> (confirm the contract)</td><td>Decide the correct rate; rebill or quote forward; add a rate check</td></tr>
+            <tr><td>9</td><td><span class="sev medium">Medium</span></td><td><code>Rates!A2:C5</code> vs <code>Invoices!2, 6, 10 … 34</code></td><td>Rate card says Maintenance is $85/h from Oct 1; all nine maintenance invoices (40.1 h) bill $75/h</td><td>40.1 hours × $10 = <strong>$401.00 left on the table</strong> (confirm the contract)</td><td>Decide the correct rate; rebill or quote forward; add a rate check</td></tr>
             <tr><td>10</td><td><span class="sev medium">Medium</span></td><td><code>Invoices!G33:G37</code></td><td>December tail rows have no currency format (“General”)</td><td>Misread in print and when copied into reports</td><td>Paint formats from <code>G2:G32</code></td></tr>
             <tr><td>11</td><td><span class="sev medium">Medium</span></td><td><code>Summary!A4:C4</code></td><td>Merged header cells across three columns</td><td>Filter, sort and “select table” behave unpredictably</td><td>Unmerge; one header row per table</td></tr>
             <tr><td>12</td><td><span class="sev low">Low</span></td><td><code>Invoices!A1:H1</code></td><td>Two headers carry leading/trailing spaces</td><td>Column references break when the sheet is copied to another file</td><td>Trim headers</td></tr>
@@ -220,17 +220,29 @@ footer.site nav a:hover{color:var(--ink)}
     </div>
   </section>
 
+  <section aria-labelledby="workbook-heading">
+    <div class="wrap narrow">
+      <h2 id="workbook-heading">Open the workbook yourself</h2>
+      <p class="section-intro">The sample is a real Excel workbook, not a screenshot. Download the fictional original with the 12 issues in it, and the cleaned copy that came back with a change log and one open decision.</p>
+      <ul class="checks">
+        <li><a href="/spreadsheet-cleanup-sample/cedar-and-pine-q4-2026-invoice-tracker-sample.xlsx" download data-ev="sample_workbook_download">Sample workbook — the original, with 12 issues</a> (Excel, 11 KB, fictional data)</li>
+        <li><a href="/spreadsheet-cleanup-sample/cedar-and-pine-q4-2026-invoice-tracker-sample-cleaned.xlsx" download data-ev="sample_cleaned_workbook_download">Cleaned copy — 35 invoices, $18,137.50, with change log</a> (Excel, 12 KB, fictional data)</li>
+      </ul>
+      <p class="notes">Both files are fictional and safe to open. The original contains deliberate errors; do not use either as accounting records.</p>
+    </div>
+  </section>
+
   <section aria-labelledby="limits-heading" class="tight">
     <div class="wrap narrow">
       <h2 id="limits-heading">What the audit does not decide</h2>
       <div class="callout warn">
         <ul class="checks">
-          <li><strong>Whether October should be rebilled at $85.</strong> The $130 is the measured gap against the rate card, not a billing instruction — that depends on the contract.</li>
+          <li><strong>Whether the maintenance invoices should be rebilled at $85.</strong> The $401 is the measured gap against the rate card, not a billing instruction — that depends on the contract.</li>
           <li><strong>Whether the hours were worked, or any invoice was paid.</strong> The workbook records billed amounts, not collections.</li>
           <li><strong>Whether the business should rebuild the tracker.</strong> The scope is the file you sent: find what is wrong, fix what is safe, and show the change.</li>
         </ul>
       </div>
-      <p class="notes">The worked-file arithmetic for this sample was checked line by line: reported revenue $15,310.00, corrected $18,137.50, difference $2,827.50; the five omitted rows sum to $2,937.50, the three trailing-space snow rows to $2,092.50, the two Brightway variants to $667.50, and the October rate gap to $130.00.</p>
+      <p class="notes">The worked-file arithmetic for this sample was checked line by line: reported revenue $15,310.00, corrected $18,137.50, difference $2,827.50; the five omitted rows sum to $2,937.50, the three trailing-space snow rows to $2,092.50, the two Brightway variants to $667.50, and the maintenance rate gap to $401.00 (nine invoices, 40.1 h).</p>
     </div>
   </section>
 
