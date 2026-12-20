@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second-Source Tie-Out Sample — Bank Deposits vs Cleaned Ledger | Everframe Labs</title>
+<meta name="description" content="A free sample second-source tie-out: a fictional bank-deposit export matched to the cleaned Q4 invoice tracker — 31 of 35 invoices matched, five exceptions left open, both totals proved.">
+<link rel="canonical" href="https://everframelabs.com/spreadsheet-cleanup-sample/tie-out/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Everframe Labs">
+<meta property="og:title" content="Second-source tie-out sample — bank deposits vs cleaned ledger">
+<meta property="og:description" content="A fictional Q4 bank-deposit export tied to the cleaned invoice tracker: 31 of 35 invoices matched, five exceptions left open, both totals proved.">
+<meta property="og:url" content="https://everframelabs.com/spreadsheet-cleanup-sample/tie-out/">
+<meta property="og:image" content="https://everframelabs.com/og.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Second-source tie-out sample — bank deposits vs cleaned ledger">
+<meta name="twitter:description" content="A fictional Q4 bank-deposit export tied to the cleaned invoice tracker: 31 of 35 invoices matched, five exceptions left open, both totals proved.">
+<meta name="twitter:image" content="https://everframelabs.com/og.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Second-Source Tie-Out Sample — Bank Deposits vs Cleaned Ledger",
+  "description": "A free sample second-source tie-out: a fictional bank-deposit export matched to the cleaned Q4 invoice tracker.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {"@type": "Organization", "name": "Everframe Labs"},
+  "publisher": {"@type": "Organization", "name": "Everframe Labs"},
+  "mainEntityOfPage": "https://everframelabs.com/spreadsheet-cleanup-sample/tie-out/"
+}
+</script>
+<style>
+:root{
+  --ink:#0f2a3d; --ink2:#16425f; --teal:#0f766e; --teal2:#14b8a6; --bg:#f8fafc; --card:#fff;
+  --muted:#475569; --line:#dbe4ec; --focus:#0f766e; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--teal)}
+a:hover{text-decoration-thickness:2px}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:static;width:auto;height:auto;padding:.75rem 1rem;background:#fff;display:inline-block}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#eef2f7;padding:.08em .3em;border-radius:4px}
+header.site{position:sticky;top:0;background:rgba(248,250,252,.96);border-bottom:1px solid var(--line);z-index:10}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+.wrap.narrow{max-width:920px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.brand img{width:32px;height:32px}
+.nav nav a{margin-left:1.1rem;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav nav a:hover{color:var(--ink)}
+.hero{background:linear-gradient(180deg,#0f2a3d 0%,#16425f 100%);color:#fff;padding:3.2rem 0 2.8rem}
+.hero h1{max-width:24ch;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 1.1rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;color:var(--teal2);margin:0 0 1rem}
+.hero p.lede{font-size:1.2rem;color:#dbeafe;max-width:44rem;margin:0 0 1.2rem}
+.hero p.meta{color:#94a3b8;font-size:.92rem;margin:0}
+main section{padding:3rem 0}
+main section.tight{padding-top:0}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 .75rem}
+h3{margin:0 0 .5rem;font-size:1.15rem}
+.section-intro{color:var(--muted);max-width:46rem;margin:0 0 1.5rem}
+p{max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.card p{color:var(--muted);margin:.4rem 0 0}
+.stat .num{display:block;font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:.35rem}
+.stat.good .num{color:var(--teal)}
+.stat.bad .num{color:#9a3412}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table.data{width:100%;border-collapse:collapse;font-size:.93rem;min-width:720px}
+table.data caption{text-align:left;padding:.85rem 1rem;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--line)}
+table.data th,table.data td{padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.data thead th{background:#f1f5f9;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.notes{color:var(--muted);font-size:.93rem;max-width:78ch}
+.notes li{margin:.45rem 0}
+.callout{background:#fff;border-left:5px solid var(--teal);border-radius:12px;padding:1.25rem 1.4rem;margin:1.5rem 0}
+.callout.warn{border-left-color:#b45309}
+.callout p:last-child{margin-bottom:0}
+ul.checks{padding-left:1.2rem;max-width:74ch}
+ul.checks li{margin:.5rem 0}
+.contact-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.2rem;border-radius:12px;border:1px solid var(--teal)}
+.btn:hover{text-decoration:none;background:var(--ink2);border-color:var(--ink2)}
+footer.site{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--muted);font-size:.95rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer.site nav a{margin-left:1rem;color:var(--muted);text-decoration:none;font-weight:600}
+footer.site nav a:hover{color:var(--ink)}
+@media(max-width:640px){.nav nav a{margin-left:.7rem}.hero{padding:3rem 0}main section{padding:2.5rem 0}}
+</style>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0562c95f9e3942b0bd36ad63527f40b3"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Everframe Labs home">
+      <img src="/favicon.svg" alt="" width="32" height="32"> Everframe Labs
+    </a>
+    <nav aria-label="Primary">
+      <a href="/#services">Services</a>
+      <a href="/spreadsheet-cleanup/">Spreadsheet cleanup</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-heading">
+    <div class="wrap">
+      <p class="eyebrow">Free sample · Second source</p>
+      <h1 id="page-heading">Tying a cleaned ledger to the bank</h1>
+      <p class="lede">The optional second-source check, shown end to end: a fictional Q4 bank-deposit export matched line by line against the cleaned Cedar &amp; Pine invoice tracker. 31 of 35 invoices matched for $15,985.00; five items are left open, and both totals are proved to the cent.</p>
+      <p class="meta">Fictional company, fictional statement — not a client file. Demonstration of the report format only.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="verdict-heading">
+    <div class="wrap narrow">
+      <h2 id="verdict-heading">The verdict in three numbers</h2>
+      <div class="grid">
+        <article class="card stat good">
+          <span class="num">$15,985.00</span>
+          <strong>Matched</strong>
+          <p>31 of 35 invoices: 25 by invoice number in the memo, 6 by exact amount and date only.</p>
+        </article>
+        <article class="card stat">
+          <span class="num">5</span>
+          <strong>Open exceptions</strong>
+          <p>Each left as a question with the arithmetic shown — nothing is forced to balance.</p>
+        </article>
+        <article class="card stat">
+          <span class="num">PASS</span>
+          <strong>Both totals proved</strong>
+          <p>Ledger side $18,137.50; statement receipts $19,542.50; one outflow line excluded.</p>
+        </article>
+      </div>
+      <p class="notes" style="margin-top:1rem">The ledger is the cleaned <em>Cedar &amp; Pine Landscape Co. — Q4 2026 invoice tracker</em> (fictional): 35 invoices, $18,137.50. The second source is a fictional bank-deposit export: 36 lines dated Oct 9–Dec 30, 2026 — 35 receipts ($19,542.50) and one $15.00 service charge excluded from receipt matching.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="exceptions-heading" class="tight">
+    <div class="wrap narrow">
+      <h2 id="exceptions-heading">The five exceptions it hands back</h2>
+      <p class="section-intro">Anything the rules cannot link with confidence is left for the owner instead of being forced into a match. Each row shows the evidence and what to check.</p>
+      <div class="table-wrap">
+        <table class="data" id="exceptions-table">
+          <caption>Cedar &amp; Pine Q4 2026 — bank-deposit tie-out exceptions (fictional sample).</caption>
+          <thead>
+            <tr><th scope="col">Type</th><th scope="col">Date</th><th scope="col">Ref</th><th scope="col">Amount</th><th scope="col">What to check</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Amount differs</td><td>2026-10-28</td><td>1008</td><td class="num">$880.00 (−$50.00)</td><td>Hillcrest HOA — the statement line referencing invoice 1008 is $830.00, $50.00 short of the ledger. Confirm the shortfall or a credit note.</td></tr>
+            <tr><td>Duplicate deposit</td><td>2026-10-27</td><td>1003</td><td class="num">$810.00</td><td>ACH STONEGATE APTS INV 1003 — a second $810.00 deposit references 1003, already matched to the 2026-10-15 deposit. Confirm a double payment or a different invoice.</td></tr>
+            <tr><td>Combined deposit</td><td>2026-12-18</td><td>1025 + 1031</td><td class="num">$667.50</td><td>CHECK 2214 BRIGHTWAY CO — equals invoice 1025 ($262.50) + 1031 ($405.00). Confirm one payment covers both.</td></tr>
+            <tr><td>Deposit not in ledger</td><td>2026-12-08</td><td>—</td><td class="num">$1,250.00</td><td>WIRE CITYLINE PARKS WINTER RETAINER — no invoice matches within the window. Could be unbilled work, a retainer, or a mis-posted receipt.</td></tr>
+            <tr><td>No receipt found</td><td>2026-12-28</td><td>1036</td><td class="num">$605.00</td><td>Cityline Parks — no matching deposit in the statement period. Unpaid, or paid after the statement date.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tie-heading">
+    <div class="wrap narrow">
+      <h2 id="tie-heading">How the totals tie</h2>
+      <div class="table-wrap">
+        <table class="data" id="tie-table">
+          <caption>Both sides of the tie-out — every dollar classified once.</caption>
+          <thead>
+            <tr><th scope="col">Side</th><th scope="col">Equation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Ledger — PASS</strong></td><td>$18,137.50 = $15,985.00 matched + $667.50 combined deposit + $880.00 amount differences + $605.00 no receipt found</td></tr>
+            <tr><td><strong>Statement — PASS</strong></td><td>$19,542.50 receipts = $15,985.00 matched + $810.00 duplicate + $830.00 amount different + $667.50 combined + $1,250.00 not in ledger</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="notes" style="margin-top:1rem">A combined deposit puts two ledger invoices (1025 + 1031) against one statement line. Nothing is netted: the short payment, duplicate, and deposit with no invoice stay visible as separate questions.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="rules-heading" class="tight">
+    <div class="wrap narrow">
+      <h2 id="rules-heading">The rules it uses</h2>
+      <ul class="checks">
+        <li><strong>A ledger ID in the statement description.</strong> “INV 1008” in the memo links that line to invoice 1008 — 25 of the 31 matches came this way.</li>
+        <li><strong>Exact amount and date, with no ID.</strong> Matches only when exactly one unpaid invoice fits the window (−7 to +30 days around the invoice date). 6 matches; flagged as probable, not certain.</li>
+        <li><strong>One line, two or three invoices.</strong> When the amount equals the sum of unpaid invoices for the customer named in the memo, it is reported as a combined deposit to confirm — never assumed.</li>
+        <li><strong>Everything else is an exception.</strong> A short payment, a duplicate, a deposit with no invoice, an invoice with no receipt, or an ambiguous amount stays open with the arithmetic shown.</li>
+        <li><strong>Deterministic only.</strong> No fuzzy guessing. Positive statement lines are receipts; negative lines (the $15.00 service charge) are excluded. The statement is assumed complete and genuine as supplied.</li>
+        <li><strong>Not bookkeeping, audit, tax or legal advice.</strong> It ties the two records you send; it does not verify that the statement is complete.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="files-heading">
+    <div class="wrap narrow">
+      <h2 id="files-heading">Open the files yourself</h2>
+      <p class="section-intro">The statement is a plain CSV, the ledger is a real workbook. Download both files from this fictional sample and check the arithmetic line by line.</p>
+      <ul class="checks">
+        <li><a href="/spreadsheet-cleanup-sample/cedar-bank-deposits-q4-2026-FICTIONAL.csv" download data-ev="sample_tieout_csv_download">Bank-deposit export — the second source</a> (CSV, 2 KB, fictional data)</li>
+        <li><a href="/spreadsheet-cleanup-sample/cedar-and-pine-q4-2026-invoice-tracker-sample-cleaned.xlsx" download data-ev="sample_tieout_cleaned_download">Cleaned ledger — 35 invoices, $18,137.50, with change log</a> (Excel, 12 KB, fictional data)</li>
+        <li><a href="/spreadsheet-cleanup-sample/" data-ev="sample_tieout_to_sample_click">The original workbook and the full sample audit</a> — 12 issues, reported vs corrected revenue</li>
+      </ul>
+      <p class="notes">Both files are fictional and safe to open. The statement contains invented deposits; do not use either as accounting records.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="contact-heading" class="tight">
+    <div class="wrap narrow">
+      <h2 id="contact-heading">Want this run on your workbook?</h2>
+      <div class="contact-box">
+        <p><strong>Send the workbook, a CSV export of the bank, card or payout statement, and one sentence on what the numbers should mean.</strong> You get a flat quote before any work; your original is never edited; the tie-out is quoted with the job once we see the export.</p>
+        <p><a class="btn" href="mailto:hello@everframelabs.com?subject=Spreadsheet%20cleanup%20%E2%80%94%20quote%20request&amp;body=Workbook%20attached%3A%20%E2%80%A6%20%28sheets%20%2F%20rows%3A%20%E2%80%A6%29%0ASecond%20source%20attached%3A%20%E2%80%A6%20%28bank%2FPOS%2Fpayout%20CSV%29%0AWhat%20it%20should%20do%3A%20%E2%80%A6%0AWhat%20looks%20wrong%3A%20%E2%80%A6%0AWhen%20you%20need%20it%3A%20%E2%80%A6" data-ev="sample_tieout_email_click">Email your workbook and statement for a quote</a></p>
+        <p><a href="/spreadsheet-cleanup/" data-ev="sample_tieout_to_service_click">See the spreadsheet cleanup service</a> (scope, deliverables, limits) · <a href="/spreadsheet-cleanup-sample/">back to the sample audit</a>.</p>
+        <p class="notes" style="margin-bottom:0">Fictional sample built by Everframe Labs — no client data is shown or used. Not bookkeeping, tax or legal advice.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Everframe Labs</span>
+    <nav aria-label="Footer">
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="mailto:hello@everframelabs.com">hello@everframelabs.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Tiny funnel event helper: fire-and-forget beacon to /api/event.
+  window.ev = function (type, href) {
+    try {
+      var payload = JSON.stringify({ type: type, href: (href || window.location.href).slice(0, 500), ts: new Date().toISOString() });
+      if (navigator.sendBeacon) {
+        try {
+          var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+          if (navigator.sendBeacon("https://api.everframelabs.com/event", blob)) return;
+        } catch (e) { /* fall through to fetch */ }
+      }
+      fetch("https://api.everframelabs.com/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* never surface analytics errors */ }
+  };
+
+  window.ev("page_view");
+
+  // Link-level funnel events: the anchor declares data-ev; nothing else is tracked.
+  document.addEventListener("click", function (event) {
+    var el = event.target && event.target.closest ? event.target.closest("a[data-ev]") : null;
+    if (!el) return;
+    window.ev(el.getAttribute("data-ev"), el.href || "");
+  });
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
